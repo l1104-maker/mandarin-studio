@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>華語備課所 · Mandarin Studio</title>
+<style>
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f8f6ef;
+    color: #193f36;
+    font: 16px/1.75 system-ui, "Noto Sans TC", sans-serif
+}
+
+main,
+header {
+    max-width: 1130px;
+    margin: auto;
+    padding: 0 24px
+}
+
+header,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+header {
+    padding-block: 24px
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+header a {
+    font-weight: 800;
+    font-size: 21px
+}
+
+small,
+.meta {
+    font-size: 13px;
+    color: #597169;
+    letter-spacing: .06em
+}
+
+b.logo,
+button,
+.btn {
+    background: #175745;
+    color: white;
+    border: 0;
+    padding: 10px 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    display: inline-block
+}
+
+b.logo {
+    padding: 5px 10px;
+    margin-right: 8px;
+    background: #e87e48
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(.92)
+}
+
+.light {
+    background: #e8efe8;
+    color: #185340
+}
+
+section,
+.card,
+article {
+    background: #fffefa;
+    border: 1px solid #dedfd4;
+    padding: 24px;
+    border-radius: 21px;
+    margin-bottom: 22px
+}
+
+section {
+    background: #164f43;
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    padding: 30px
+}
+
+section small {
+    color: #c6e6ce
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0 0 10px
+}
+
+h1 {
+    font: 700 clamp(27px, 4vw, 43px)/1.55 serif;
+    letter-spacing: .04em
+}
+
+h2 {
+    font-size: 22px
+}
+
+h3 {
+    font-size: 19px
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 5px
+}
+
+input,
+textarea,
+select {
+    background: white;
+    border: 1px solid #ccd6d0;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font: inherit;
+    color: #203e36;
+    max-width: 100%
+}
+
+textarea,
+input {
+    width: 100%
+}
+
+textarea {
+    display: block;
+    resize: vertical
+}
+
+section textarea {
+    margin: 16px 0
+}
+
+section button {
+    background: #ffbb85;
+    color: #273d33
+}
+
+section .light {
+    background: #29695b;
+    color: white
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+    gap: 16px;
+    margin: 14px 0 36px
+}
+
+.card {
+    margin: 0;
+    transition: .2s;
+    padding: 21px
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #23463211;
+    border-color: #73a593
+}
+
+.icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    background: #e3eee1;
+    font: bold 26px serif;
+    transform: rotate(-5deg)
+}
+
+.card:nth-child(3n+2) .icon {
+    background: #ffe4c8;
+    color: #94491c
+}
+
+.card:nth-child(3n) .icon {
+    background: #e5e5fa;
+    color: #534c8e
+}
+
+.card h3 {
+    margin-top: 14px
+}
+
+.card p {
+    color: #597169;
+    font-size: 15px;
+    margin: 0
+}
+
+.filters {
+    justify-content: start
+}
+
+.filters button {
+    padding: 7px 13px
+}
+
+.sheet {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 2;
+    padding: 18px 0
+}
+
+.sheet+.sheet {
+    border-top: 2px dashed #b7c9bf
+}
+
+canvas {
+    width: min(100%, 490px);
+    display: block;
+    margin: 15px auto;
+    border-radius: 20px
+}
+
+footer {
+    padding: 16px 0 46px;
+    color: #597169;
+    font-size: 14px
+}
+
+#result:empty,
+[hidden] {
+    display: none !important
+}
+
+#result {
+    border-top: 5px solid #e79155
+}
+
+svg {
+    position: absolute;
+    right: 4%;
+    top: 6px;
+    width: 170px;
+    pointer-events: none
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #ee914e
+}
+
+@media(max-width:680px) {
+
+    main,
+    header {
+        padding-inline: 14px
+    }
+
+    section,
+    article {
+        padding: 18px
+    }
+
+    svg,
+    header small {
+        display: none
+    }
+
+    button,
+    .btn {
+        padding: 9px 12px
+    }
+
+    section .row {
+        justify-content: start
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black
+    }
+
+    header,
+    section,
+    footer,
+    main>*:not(#result),
+    #result .row,
+    button,
+    .btn {
+        display: none !important
+    }
+
+    #result,
+    main {
+        border: 0;
+        padding: 0
+    }
+
+    .sheet+.sheet {
+        break-before: page;
+        border: 0
+    }
+}
+</style>
+<header><a id=home href="#"><b class=logo>文</b>華語備課所 <small>MANDARIN STUDIO</small></a><button class=light id=reset>清除資料</button></header>
+<main>
+<section>
+<svg viewBox="0 0 200 130" aria-hidden="true"><circle cx="129" cy="63" r="54" fill="#f6ac6e"/><path d="M18 85Q53 67 96 93Q127 66 179 76L182 110Q137 98 97 121Q57 100 16 113Z" fill="#93bfab"/><path d="M23 52Q61 45 97 77Q132 43 172 48V102Q137 93 97 116Q57 93 23 103Z" fill="#fff7db" stroke="#164f43" stroke-width="3"/><path d="M97 77V116M38 68L79 81M38 81L79 94M114 82L153 65M114 94L153 79" stroke="#60937d" stroke-width="3"/><path d="M54 10L59 26L75 31L59 36L54 52L49 36L33 31L49 26Z" fill="#ffcf75"/></svg>
+<small id=cap>LESSON WORKSPACE　/　共用教材</small>
+<h1 id=title>一篇課文，變出一堂課。</h1>
+<div id=tag>貼上課文，選好程度，再挑一項工具開始備課。</div>
+<textarea id=passage rows=3 aria-label=共用課文 placeholder="在這裡貼上課文，或載入示範教材…" maxlength=7000></textarea>
+<div class=row><div>程度 <select id=level aria-label=程度><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>　<select id=minutes aria-label=時間><option>10 分鐘</option><option selected>20 分鐘</option><option>30 分鐘</option><option>50 分鐘</option></select></div><div><button class=light id=demo>載入示範</button> <button id=go>開始備課 ↓</button></div></div>
+</section>
+<div id=panel></div><article id=result aria-live=polite></article>
+<footer>共用課文與程度暫存於本分頁。請先移除個資，教師應核對教材後再使用。<span id=ai></span></footer>
+</main>
+<script src="config.js"></script><script>window.PAGE=5</script><script src="studio.js"></script></html>
